@@ -1,2 +1,7 @@
-# Tic-Tac-Toe
-A simple Tic Tac Toe game built using HTML, CSS and JavaScript.
+# Tic Tac Toe
+
+- Built with HTML, CSS, JavaScript
+- Features:
+  - Turn-based gameplay
+  - Winner detection
+  - Restart button
