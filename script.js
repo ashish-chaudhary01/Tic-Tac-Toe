@@ -2,6 +2,7 @@ let buttons = document.querySelectorAll(".box");
 let resetbtn = document.querySelector(".reset");
 let msg = document.querySelector(".msg");
 let count = 0;
+let winner = false;
 const winerPatterns = [
     [0,1,2],
     [0,3,6],
@@ -14,6 +15,14 @@ const winerPatterns = [
 ];
 
 let turn = true; // first turn is of X
+
+const playerTurn = ()=>{
+    if(turn){
+        msg.textContent = "Player X's Turn";
+    }else{
+        msg.textContent = "Player O's Turn";
+    }
+}
 
 buttons.forEach((box)=>{
     box.addEventListener("click",()=>{
@@ -28,6 +37,7 @@ buttons.forEach((box)=>{
         }
         count++;
         box.disabled = true;
+        playerTurn();
         checkwiner();
         draw();
     })
@@ -59,6 +69,7 @@ resetbtn.addEventListener("click",()=>{
 
 // reset game function
 const resetgame = ()=>{
+    winner = false;
     turn = true;
     buttons.forEach((box)=>{
         box.innerText = "";
@@ -70,7 +81,7 @@ const resetgame = ()=>{
 
 // draw function
 const draw = ()=>{
-    if(count === 9 && msg.innerText === ""){
+    if(winner===false && count===9){
         msg.innerText = "DRAW";
     }
 }
@@ -84,6 +95,7 @@ const checkwiner = ()=>{
 
        if(val1 != "" && val2 != "" && val3 != ""){
         if(val1 === val2 & val2 === val3){
+            winner = true;
             winermsg(val1);
             disablebtn();
         }
